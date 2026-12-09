@@ -44,7 +44,9 @@ if not env.RainLog then
         end)
     end
     env.RainLog = function(src, msg)
-        local line = ("[%s] [%s] %s"):format(os.date("%H:%M:%S"), tostring(src), tostring(msg))
+        local plr = game:GetService("Players").LocalPlayer
+        local acct = plr and plr.Name or "?"
+        local line = ("[%s] [%s] [%s] %s"):format(os.date("%H:%M:%S"), acct, tostring(src), tostring(msg))
         buf[#buf + 1] = {src = tostring(src), line = line}
         if #buf > 500 then table.remove(buf, 1) end
         pending[#pending + 1] = line
